@@ -1,7 +1,7 @@
 # RDZ per Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![Validate](https://github.com/Jump-333/ha-rdz/actions/workflows/validate.yml/badge.svg)](https://github.com/Jump-333/ha-rdz/actions/workflows/validate.yml)
+[![Validate](https://github.com/Jump-333/rdz-homeassistant/actions/workflows/validate.yml/badge.svg)](https://github.com/Jump-333/rdz-homeassistant/actions/workflows/validate.yml)
 
 [English](README.md) · **Italiano**
 
@@ -29,9 +29,9 @@ Nel menu tecnico della centralina, il supervisore **S1** deve usare il protocoll
 
 ### Con HACS
 
-[![Apri in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Jump-333&repository=ha-rdz&category=integration)
+[![Apri in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Jump-333&repository=rdz-homeassistant&category=integration)
 
-1. Premi il pulsante qui sopra. Oppure, in HACS, apri il menu con i tre puntini, scegli *Custom repositories* (archivi personalizzati) e aggiungi `https://github.com/Jump-333/ha-rdz` come integrazione.
+1. Premi il pulsante qui sopra. Oppure, in HACS, apri il menu con i tre puntini, scegli *Custom repositories* (archivi personalizzati) e aggiungi `https://github.com/Jump-333/rdz-homeassistant` come integrazione.
 2. Scarica **RDZ**.
 3. Riavvia Home Assistant.
 
@@ -158,7 +158,7 @@ Anche *Riparazioni* ti avvisa se la centralina non risponde da 15 minuti, se non
 
 ### Segnalare un problema
 
-Apri una [segnalazione](https://github.com/Jump-333/ha-rdz/issues) e allega il file di *Scarica la diagnostica*, nella pagina del dispositivo RDZ. Non contiene l'indirizzo del convertitore né i nomi delle stanze. Dagli comunque un'occhiata prima di inviarlo: le segnalazioni sono pubbliche.
+Apri una [segnalazione](https://github.com/Jump-333/rdz-homeassistant/issues) e allega il file di *Scarica la diagnostica*, nella pagina del dispositivo RDZ. Non contiene l'indirizzo del convertitore né i nomi delle stanze. Dagli comunque un'occhiata prima di inviarlo: le segnalazioni sono pubbliche.
 
 ## Che cosa non c'è
 

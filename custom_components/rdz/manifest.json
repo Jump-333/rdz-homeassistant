@@ -1,6 +1,9 @@
 {
   "domain": "rdz",
   "name": "RDZ",
+  "categories": [
+    "climate"
+  ],
   "codeowners": [
     "@Jump-333"
   ],
@@ -10,10 +13,10 @@
     "schedule",
     "usb"
   ],
-  "documentation": "https://github.com/Jump-333/ha-rdz",
+  "documentation": "https://github.com/Jump-333/rdz-homeassistant",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/Jump-333/ha-rdz/issues",
+  "issue_tracker": "https://github.com/Jump-333/rdz-homeassistant/issues",
   "loggers": [
     "custom_components.rdz"
   ],

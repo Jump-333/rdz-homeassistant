@@ -1,7 +1,7 @@
 # RDZ for Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz)
-[![Validate](https://github.com/Jump-333/ha-rdz/actions/workflows/validate.yml/badge.svg)](https://github.com/Jump-333/ha-rdz/actions/workflows/validate.yml)
+[![Validate](https://github.com/Jump-333/rdz-homeassistant/actions/workflows/validate.yml/badge.svg)](https://github.com/Jump-333/rdz-homeassistant/actions/workflows/validate.yml)
 
 **English** · [Italiano](README.it.md)
 
@@ -29,9 +29,9 @@ In the technical menu of the control unit, supervisor **S1** has to use the `Mod
 
 ### With HACS
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Jump-333&repository=ha-rdz&category=integration)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Jump-333&repository=rdz-homeassistant&category=integration)
 
-1. Press the button above. Or, in HACS, open the three-dot menu, choose *Custom repositories* and add `https://github.com/Jump-333/ha-rdz` as an *Integration*.
+1. Press the button above. Or, in HACS, open the three-dot menu, choose *Custom repositories* and add `https://github.com/Jump-333/rdz-homeassistant` as an *Integration*.
 2. Download **RDZ**.
 3. Restart Home Assistant.
 
@@ -158,7 +158,7 @@ Your entity IDs may differ: they depend on the language of Home Assistant.
 
 ### Reporting a problem
 
-Open an [issue](https://github.com/Jump-333/ha-rdz/issues) and attach the file from *Download diagnostics*, on the page of the RDZ device. It leaves out the address of the converter and the names of the rooms. Have a look at it before posting, as issues are public.
+Open an [issue](https://github.com/Jump-333/rdz-homeassistant/issues) and attach the file from *Download diagnostics*, on the page of the RDZ device. It leaves out the address of the converter and the names of the rooms. Have a look at it before posting, as issues are public.
 
 ## What is not included
 
