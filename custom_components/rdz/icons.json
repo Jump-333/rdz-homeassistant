@@ -1,0 +1,72 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "dehumidification_running": {
+        "default": "mdi:water-off",
+        "state": {
+          "on": "mdi:water-minus"
+        }
+      },
+      "integration_running": {
+        "default": "mdi:radiator-off",
+        "state": {
+          "on": "mdi:radiator"
+        }
+      },
+      "pump": {
+        "default": "mdi:pump-off",
+        "state": {
+          "on": "mdi:pump"
+        }
+      },
+      "renewal_running": {
+        "default": "mdi:air-filter"
+      },
+      "ventilation_running": {
+        "default": "mdi:fan-off",
+        "state": {
+          "on": "mdi:fan"
+        }
+      }
+    },
+    "select": {
+      "season": {
+        "default": "mdi:sun-snowflake-variant",
+        "state": {
+          "summer": "mdi:weather-sunny",
+          "winter": "mdi:snowflake"
+        }
+      }
+    },
+    "sensor": {
+      "mixer": {
+        "default": "mdi:valve"
+      },
+      "mixer_numbered": {
+        "default": "mdi:valve"
+      }
+    },
+    "switch": {
+      "boost": {
+        "default": "mdi:fan-plus"
+      },
+      "connection": {
+        "default": "mdi:lan-disconnect",
+        "state": {
+          "on": "mdi:lan-connect"
+        }
+      },
+      "power": {
+        "default": "mdi:power"
+      },
+      "renewal": {
+        "default": "mdi:home-export-outline"
+      }
+    },
+    "button": {
+      "realign": {
+        "default": "mdi:sync"
+      }
+    }
+  }
+}

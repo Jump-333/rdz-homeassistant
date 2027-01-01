@@ -1,0 +1,22 @@
+{
+  "domain": "rdz",
+  "name": "RDZ",
+  "codeowners": [
+    "@Jump-333"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "modbus",
+    "schedule",
+    "usb"
+  ],
+  "documentation": "https://github.com/Jump-333/ha-rdz",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Jump-333/ha-rdz/issues",
+  "loggers": [
+    "custom_components.rdz"
+  ],
+  "requirements": [],
+  "version": "1.0.0"
+}

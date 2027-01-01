@@ -1,0 +1,505 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Questa centralina è già configurata.",
+      "reconfigure_successful": "Il nuovo collegamento funziona ed è stato salvato."
+    },
+    "error": {
+      "cannot_connect": "Collegamento non riuscito. Controlla indirizzo e porta. Molti convertitori accettano una sola connessione: se RDZ è già nel file YAML di Home Assistant o in un altro programma, toglilo da lì prima.",
+      "no_answer": "Il convertitore risponde, ma RDZ no. Controlla l'ID Modbus e che nel menu tecnico della centralina il supervisore S1 usi il protocollo \"ModBus Ext\".",
+      "not_rdz": "Qualcosa risponde, ma non sembra una centralina RDZ Wi.",
+      "device_in_use": "Questo collegamento è già usato da un'altra integrazione con impostazioni diverse.",
+      "yaml_conflict": "La connessione Modbus \"{hub}\" del file YAML parla già con questa centralina: le due si annullerebbero le modifiche. Toglila dal file YAML, riavvia Home Assistant e riprova.",
+      "no_zones": "Scegli almeno una zona.",
+      "duplicate_name": "Questo nome è già usato da un'altra zona."
+    },
+    "step": {
+      "user": {
+        "title": "RDZ",
+        "description": "Come è collegata la centralina? In questa fase RDZ viene solo letto: non viene modificato nulla.",
+        "menu_options": {
+          "network": "Rete (convertitore RS485-LAN)",
+          "serial": "Porta seriale (adattatore RS485-USB)"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambia collegamento",
+        "description": "Zone, orari e temperature restano come sono. Come è collegata ora la centralina?",
+        "menu_options": {
+          "network": "Rete (convertitore RS485-LAN)",
+          "serial": "Porta seriale (adattatore RS485-USB)"
+        }
+      },
+      "network": {
+        "title": "Collegamento in rete",
+        "description": "La ricerca può richiedere una ventina di secondi.",
+        "data": {
+          "host": "Indirizzo",
+          "port": "Porta",
+          "unit_id": "ID Modbus",
+          "protocol": "Protocollo"
+        },
+        "data_description": {
+          "host": "Indirizzo IP o nome del convertitore a cui è collegata la centralina.",
+          "port": "Quella impostata nel convertitore. Per Modbus TCP di solito è 502.",
+          "unit_id": "Il \"Num. identif.\" del supervisore S1, nel menu tecnico della centralina. Di fabbrica è 1.",
+          "protocol": "Con \"Automatico\" vengono provati entrambi."
+        }
+      },
+      "serial": {
+        "title": "Collegamento seriale",
+        "description": "La centralina usa 8 bit di dati, nessuna parità e 1 bit di stop.",
+        "data": {
+          "device": "Porta seriale",
+          "baudrate": "Velocità",
+          "unit_id": "ID Modbus"
+        },
+        "data_description": {
+          "device": "La porta dell'adattatore RS485.",
+          "baudrate": "La \"Vel.\" del supervisore S1, nel menu tecnico della centralina. Di fabbrica è 19200.",
+          "unit_id": "Il \"Num. identif.\" del supervisore S1, nel menu tecnico della centralina. Di fabbrica è 1."
+        }
+      },
+      "zones": {
+        "title": "Zone",
+        "description": "Zone con una sonda: {count}. Sono già selezionate. Togli quelle che non usi o aggiungine altre dal menu.",
+        "data": {
+          "zones": "Zone da usare"
+        },
+        "data_description": {
+          "zones": "Potrai aggiungerne e toglierne anche dopo."
+        }
+      },
+      "names": {
+        "title": "Nomi delle zone",
+        "description": "Scegli una stanza o scrivi un altro nome. Se il nome è quello di una stanza, la zona viene messa lì. Le temperature di adesso aiutano a riconoscerle:\n\n{zones}",
+        "data": {
+          "zone_1": "Zona 1",
+          "zone_2": "Zona 2",
+          "zone_3": "Zona 3",
+          "zone_4": "Zona 4",
+          "zone_5": "Zona 5",
+          "zone_6": "Zona 6",
+          "zone_7": "Zona 7",
+          "zone_8": "Zona 8",
+          "zone_9": "Zona 9",
+          "zone_10": "Zona 10",
+          "zone_11": "Zona 11",
+          "zone_12": "Zona 12",
+          "zone_13": "Zona 13",
+          "zone_14": "Zona 14",
+          "zone_15": "Zona 15",
+          "zone_16": "Zona 16",
+          "zone_17": "Zona 17",
+          "zone_18": "Zona 18",
+          "zone_19": "Zona 19",
+          "zone_20": "Zona 20",
+          "zone_21": "Zona 21",
+          "zone_22": "Zona 22",
+          "zone_23": "Zona 23",
+          "zone_24": "Zona 24",
+          "zone_25": "Zona 25",
+          "zone_26": "Zona 26",
+          "zone_27": "Zona 27",
+          "zone_28": "Zona 28",
+          "zone_29": "Zona 29",
+          "zone_30": "Zona 30",
+          "zone_31": "Zona 31",
+          "zone_32": "Zona 32",
+          "zone_33": "Zona 33",
+          "zone_34": "Zona 34",
+          "zone_35": "Zona 35",
+          "zone_36": "Zona 36",
+          "zone_37": "Zona 37",
+          "zone_38": "Zona 38",
+          "zone_39": "Zona 39",
+          "zone_40": "Zona 40",
+          "zone_41": "Zona 41",
+          "zone_42": "Zona 42",
+          "zone_43": "Zona 43",
+          "zone_44": "Zona 44",
+          "zone_45": "Zona 45",
+          "zone_46": "Zona 46",
+          "zone_47": "Zona 47",
+          "zone_48": "Zona 48",
+          "zone_49": "Zona 49",
+          "zone_50": "Zona 50",
+          "zone_51": "Zona 51",
+          "zone_52": "Zona 52",
+          "zone_53": "Zona 53",
+          "zone_54": "Zona 54",
+          "zone_55": "Zona 55",
+          "zone_56": "Zona 56",
+          "zone_57": "Zona 57",
+          "zone_58": "Zona 58",
+          "zone_59": "Zona 59",
+          "zone_60": "Zona 60",
+          "zone_61": "Zona 61",
+          "zone_62": "Zona 62",
+          "zone_63": "Zona 63",
+          "zone_64": "Zona 64"
+        }
+      },
+      "functions": {
+        "title": "Che cosa fa ogni zona",
+        "description": "Vengono create solo le entità delle funzioni che scegli.",
+        "data": {
+          "heating": "Riscaldamento",
+          "cooling": "Raffreddamento",
+          "dehumidification": "Deumidificazione",
+          "humidity": "Sonda di umidità"
+        },
+        "data_description": {
+          "heating": "Un termostato per l'inverno.",
+          "cooling": "Un termostato per l'estate.",
+          "dehumidification": "Un deumidificatore per l'estate, con la sua umidità.",
+          "humidity": "Un sensore di umidità. Di solito le zone senza sonda segnano sempre lo stesso valore."
+        }
+      },
+      "settings": {
+        "title": "Orari e comportamento",
+        "description": "Gli orari di rinnovo e deumidificazione che RDZ ha adesso diventano calendarizzazioni di Home Assistant. Le trovi sulla pagina del dispositivo RDZ e tra gli Aiutanti.",
+        "data": {
+          "systems": "Impianti",
+          "air_units": "Unità di trattamento aria"
+        },
+        "data_description": {
+          "systems": "I circuiti con una pompa e una miscelatrice propria. Quasi sempre 1.",
+          "air_units": "Le macchine per ventilazione, rinnovo e deumidificazione. Scrivi 0 se non c'è il rinnovo dell'aria."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Avanzate",
+            "data": {
+              "resync_minutes": "Ricontrolla ogni",
+              "scan_interval": "Leggi ogni",
+              "temperature_step": "Passo dei termostati"
+            },
+            "data_description": {
+              "resync_minutes": "Ogni quanto RDZ viene riportato ai valori di Home Assistant, se nel frattempo li ha persi o qualcuno li ha cambiati.",
+              "scan_interval": "Ogni quanto vengono letti temperature e stati.",
+              "temperature_step": "Di quanto cambia la temperatura a ogni tocco."
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RDZ",
+        "menu_options": {
+          "settings": "Impostazioni",
+          "diagnosis": "Diagnosi"
+        }
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "description": "Zone e collegamento si cambiano dalla pagina dell'integrazione, gli orari dalle calendarizzazioni.",
+        "data": {
+          "systems": "Impianti",
+          "air_units": "Unità di trattamento aria"
+        },
+        "data_description": {
+          "systems": "I circuiti con una pompa e una miscelatrice propria. Quasi sempre 1.",
+          "air_units": "Le macchine per ventilazione, rinnovo e deumidificazione. Scrivi 0 se non c'è il rinnovo dell'aria."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Avanzate",
+            "data": {
+              "resync_minutes": "Ricontrolla ogni",
+              "scan_interval": "Leggi ogni",
+              "temperature_step": "Passo dei termostati"
+            },
+            "data_description": {
+              "resync_minutes": "Ogni quanto RDZ viene riportato ai valori di Home Assistant, se nel frattempo li ha persi o qualcuno li ha cambiati.",
+              "scan_interval": "Ogni quanto vengono letti temperature e stati.",
+              "temperature_step": "Di quanto cambia la temperatura a ogni tocco."
+            }
+          }
+        }
+      },
+      "diagnosis": {
+        "title": "Diagnosi",
+        "description": "{report}"
+      }
+    }
+  },
+  "config_subentries": {
+    "zone": {
+      "initiate_flow": {
+        "user": "Aggiungi zona",
+        "reconfigure": "Modifica zona"
+      },
+      "entry_type": "Zona",
+      "abort": {
+        "entry_not_loaded": "La centralina non è collegata. Riprova quando risponde.",
+        "cannot_connect": "RDZ non ha risposto. Riprova.",
+        "reconfigure_successful": "La zona è stata aggiornata."
+      },
+      "error": {
+        "duplicate_name": "Questo nome è già usato da un'altra zona.",
+        "empty_name": "Scrivi un nome."
+      },
+      "step": {
+        "user": {
+          "title": "Aggiungi zona",
+          "description": "Le zone con una sonda sono in cima.",
+          "data": {
+            "zone": "Zona"
+          }
+        },
+        "details": {
+          "title": "Zona {zone}",
+          "data": {
+            "name": "Nome",
+            "features": "Funzioni"
+          },
+          "data_description": {
+            "name": "Scegli una stanza o scrivi un altro nome.",
+            "features": "Togliendo una funzione, le sue entità vengono eliminate."
+          }
+        },
+        "reconfigure": {
+          "title": "Zona {zone}",
+          "data": {
+            "name": "Nome",
+            "features": "Funzioni"
+          },
+          "data_description": {
+            "name": "Scegli una stanza o scrivi un altro nome.",
+            "features": "Togliendo una funzione, le sue entità vengono eliminate."
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol": {
+      "options": {
+        "auto": "Automatico",
+        "tcp": "Modbus TCP",
+        "rtu_tcp": "RTU su TCP (convertitore trasparente)"
+      }
+    },
+    "features": {
+      "options": {
+        "heating": "Riscaldamento",
+        "cooling": "Raffreddamento",
+        "dehumidification": "Deumidificazione",
+        "humidity": "Sonda di umidità"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm": {
+        "name": "Allarme",
+        "state_attributes": {
+          "alarms": {
+            "name": "Allarmi attivi"
+          }
+        }
+      },
+      "communication": {
+        "name": "Comunicazione"
+      },
+      "misaligned": {
+        "name": "Valori non allineati",
+        "state_attributes": {
+          "values": {
+            "name": "Valori"
+          }
+        }
+      },
+      "pump": {
+        "name": "Pompa"
+      },
+      "renewal_running": {
+        "name": "Rinnovo in funzione"
+      },
+      "ventilation_running": {
+        "name": "Ventilazione in funzione"
+      },
+      "dehumidification_running": {
+        "name": "Deumidificazione in funzione"
+      },
+      "integration_running": {
+        "name": "Integrazione in funzione"
+      }
+    },
+    "button": {
+      "realign": {
+        "name": "Riallinea ora"
+      }
+    },
+    "climate": {
+      "heating": {
+        "name": "Riscaldamento"
+      },
+      "cooling": {
+        "name": "Raffreddamento"
+      }
+    },
+    "humidifier": {
+      "dehumidification": {
+        "name": "Deumidificazione"
+      }
+    },
+    "select": {
+      "season": {
+        "name": "Stagione",
+        "state": {
+          "winter": "Inverno",
+          "summer": "Estate"
+        }
+      }
+    },
+    "sensor": {
+      "supply_temperature": {
+        "name": "Temperatura di mandata"
+      },
+      "supply_temperature_numbered": {
+        "name": "Temperatura di mandata {system}"
+      },
+      "supply_target": {
+        "name": "Temperatura di mandata calcolata"
+      },
+      "supply_target_numbered": {
+        "name": "Temperatura di mandata calcolata {system}"
+      },
+      "mixer": {
+        "name": "Miscelatrice"
+      },
+      "mixer_numbered": {
+        "name": "Miscelatrice {system}"
+      }
+    },
+    "switch": {
+      "connection": {
+        "name": "Connessione"
+      },
+      "power": {
+        "name": "Impianto"
+      },
+      "renewal": {
+        "name": "Rinnovo"
+      },
+      "boost": {
+        "name": "Boost"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "RDZ non risponde: {error}"
+    },
+    "connection_off": {
+      "message": "La connessione RDZ è spenta: non viene inviato nulla."
+    },
+    "not_confirmed": {
+      "message": "RDZ non ha ancora confermato il comando. Se non l'ha ricevuto, verrà ripetuto al prossimo controllo."
+    }
+  },
+  "issues": {
+    "not_answering": {
+      "title": "RDZ non risponde",
+      "description": "{name} non risponde da più di 15 minuti. Il riscaldamento va avanti con gli ultimi valori ricevuti.\n\n1. Controlla che la centralina e il convertitore siano accesi.\n2. Se lo sono, togli corrente al convertitore per qualche secondo, poi alla centralina.\n3. Apri le opzioni dell'integrazione RDZ e scegli *Diagnosi*: dice se a non rispondere è il convertitore o RDZ.\n\nQuesto avviso sparisce da solo quando RDZ torna, e tutti i valori vengono rimandati."
+    },
+    "values_rejected": {
+      "title": "RDZ non tiene alcuni valori",
+      "description": "{name} rifiuta questi valori, oppure li cambia dopo ogni controllo:\n\n{values}\n\nDi solito il valore è fuori dai limiti impostati nel menu tecnico della centralina, oppure un altro programma sta scrivendo su RDZ."
+    },
+    "schedule_crowded": {
+      "title": "Troppe fasce nell'orario di RDZ",
+      "description": "In `{schedule}` almeno un giorno ha più di 3 fasce. RDZ ne accetta 3: le altre vengono ignorate."
+    },
+    "schedule_failed": {
+      "title": "Orario di RDZ non creato",
+      "description": "Home Assistant non ha permesso di creare la calendarizzazione \"{schedule}\". RDZ continua con gli orari che ha. Di solito basta aggiornare l'integrazione RDZ a una versione compatibile con il tuo Home Assistant."
+    },
+    "yaml_conflict": {
+      "title": "Due connessioni alla stessa centralina RDZ",
+      "description": "La connessione Modbus \"{hub}\" del file YAML parla con la stessa centralina dell'integrazione RDZ: le due si annullano le modifiche. Toglila dal file YAML e riavvia Home Assistant."
+    }
+  },
+  "common": {
+    "decimal_separator": ",",
+    "zone_number": "Zona {number}",
+    "on": "acceso",
+    "off": "spento",
+    "winter": "inverno",
+    "summer": "estate",
+    "object_heating": "riscaldamento",
+    "object_cooling": "raffreddamento",
+    "object_dehumidification": "deumidificazione",
+    "object_temperature": "temperatura",
+    "object_humidity": "umidita",
+    "schedule_renewal": "Orario rinnovo aria",
+    "schedule_dehumidification": "Orario deumidificazione",
+    "day_0": "lunedì",
+    "day_1": "martedì",
+    "day_2": "mercoledì",
+    "day_3": "giovedì",
+    "day_4": "venerdì",
+    "day_5": "sabato",
+    "day_6": "domenica",
+    "what_heating": "temperatura invernale",
+    "what_cooling": "temperatura estiva",
+    "what_zone_mode": "stato",
+    "what_humidity": "umidità desiderata",
+    "what_renewal_hours": "orari del rinnovo",
+    "what_renewal_day": "programma del rinnovo",
+    "what_dehumidification_hours": "orari della deumidificazione",
+    "what_dehumidification_day": "programma della deumidificazione",
+    "what_season": "stagione",
+    "what_power": "impianto",
+    "difference": "{what} {read} invece di {wanted}",
+    "and_more": "e altri {count}",
+    "alarm_chiller": "refrigeratore",
+    "alarm_boiler": "caldaia",
+    "alarm_outdoor_probe": "sonda esterna",
+    "alarm_bus": "bus",
+    "alarm_supply": "temperatura di mandata",
+    "alarm_frost": "antigelo",
+    "alarm_dew_point": "punto di rugiada",
+    "alarm_thermal": "termico",
+    "alarm_zone": "zona",
+    "alarm_temperature_probe": "sonda di temperatura",
+    "alarm_humidity_probe": "sonda di umidità",
+    "alarm_dehumidifier": "deumidificatore",
+    "event_started": "Integrazione avviata.",
+    "event_lost": "RDZ ha smesso di rispondere: {error}",
+    "event_back": "RDZ è tornato a rispondere.",
+    "event_connection_on": "Connessione accesa: rimandato tutto.",
+    "event_connection_off": "Connessione spenta: non viene più scritto nulla.",
+    "event_restored": "Rimessi a posto valori trovati diversi:",
+    "event_refused": "RDZ ha rifiutato un valore:",
+    "event_schedule_created": "Creata la calendarizzazione \"{schedule}\".",
+    "event_schedule_changed": "Modificata la calendarizzazione \"{schedule}\".",
+    "report_all_good": "Nessun problema trovato",
+    "report_problems": "Da controllare",
+    "report_facts": "Controllo di adesso",
+    "report_events": "Ultimi eventi",
+    "report_yaml": "La connessione Modbus \"{hub}\" del file YAML scrive sulla stessa centralina. Toglila dal file YAML e riavvia.",
+    "report_cannot_connect": "Il convertitore non accetta il collegamento. È spento, ha cambiato indirizzo o lo sta usando un altro programma.",
+    "report_no_answer": "Il collegamento c'è, ma RDZ non risponde. Controlla che la centralina sia accesa e, nel suo menu tecnico, ID e protocollo del supervisore S1.",
+    "report_not_rdz": "A questo indirizzo risponde qualcosa che non è una centralina RDZ Wi.",
+    "report_device_in_use": "Un'altra integrazione usa lo stesso collegamento con impostazioni diverse.",
+    "report_waiting": "Adesso RDZ risponde: l'integrazione ripartirà da sola tra poco.",
+    "report_unsteady": "Il collegamento è lento o instabile. Controlla il cavo RS485 e che nessun altro usi il convertitore.",
+    "report_speed": "RDZ risponde in {ms} ms, al massimo {slowest} ms.",
+    "report_requests": "Richieste dall'avvio: {sent}. Ripetute: {repeated}. Fallite: {failed}.",
+    "report_last_error": "Ultimo errore, {when}: {error}",
+    "report_connection_off": "*Connessione* è spenta: Home Assistant non scrive nulla.",
+    "report_power_off": "L'impianto è spento.",
+    "report_stuck": "RDZ non tiene questi valori: {values}.",
+    "report_different": "Diversi ora, verranno corretti al prossimo controllo: {values}.",
+    "report_same": "Tutti i {count} valori controllati coincidono.",
+    "report_no_probe": "Zone senza temperatura: {zones}. Controlla la sonda, o togli la zona se non esiste.",
+    "report_alarms": "Allarmi della centralina: {alarms}.",
+    "report_no_schedule": "Manca una calendarizzazione: RDZ segue gli orari che ha già."
+  }
+}
